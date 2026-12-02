@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plant Nursery Project | Botanical & Nursery Management Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <span class="logo-icon">🌱</span>
+        <div>
+          <h1>GreenLeaf Plant Nursery</h1>
+          <p class="tagline">Complete Nursery Guide & Interactive Catalog</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#topics-section">22 Study Topics</a>
+        <a href="#catalog-section">Plant Catalog</a>
+        <a href="#care-calculator">Care & Soil Guide</a>
+        <a href="#inquiry-section">Nursery Inquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">Academic Year 2026–27 • Computer Science Project</span>
+        <h2>Cultivating Healthy Plants for a Greener & Healthier Future</h2>
+        <p>
+          Explore all 22 foundational topics of Plant Nursery Management—from propagation,
+          soil preparation, and irrigation to plant varieties, pest control, and plantation drives.
+        </p>
+        <div class="hero-actions">
+          <a href="#topics-section" class="btn btn-primary">Explore All 22 Topics</a>
+          <a href="#catalog-section" class="btn btn-outline">Browse Plants</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <h3>22</h3>
+          <p>Complete Modules</p>
+        </div>
+        <div class="stat-card">
+          <h3>6+</h3>
+          <p>Plant Categories</p>
+        </div>
+        <div class="stat-card">
+          <h3>100%</h3>
+          <p>Eco-Sustainable</p>
+        </div>
+        <div class="stat-card">
+          <h3>Interactive</h3>
+          <p>Search & Soil Tool</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search & 22 Topics Explorer -->
+  <section id="topics-section" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Plant Nursery Knowledge Base (22 Topics)</h2>
+        <p>Click on any topic from the index to read detailed notes, key points, and nursery practices.</p>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="controls-bar">
+        <input
+          type="text"
+          id="topicSearch"
+          placeholder="Search topics (e.g., Grafting, Soil, Medicinal, Irrigation, Pest)..."
+        />
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+          <option value="basics">Nursery Basics (1–4)</option>
+          <option value="plants">Plant Varieties (5–10)</option>
+          <option value="cultivation">Cultivation & Care (11–17)</option>
+          <option value="management">Management & Impact (18–22)</option>
+        </select>
+      </div>
+
+      <div class="explorer-layout">
+        <!-- Sidebar Topic Index -->
+        <aside class="topic-sidebar">
+          <h3>Project Index</h3>
+          <ul id="topicList" class="topic-list"></ul>
+        </aside>
+
+        <!-- Main Topic Reader Panel -->
+        <article id="topicViewer" class="topic-viewer">
+          <!-- Populated dynamically via JS -->
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Plant Catalog Section -->
+  <section id="catalog-section" class="section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nursery Plant Catalog</h2>
+        <p>Filter popular nursery species across Flowering, Medicinal, Fruit, Indoor, and Ornamental groups.</p>
+      </div>
+
+      <div class="filter-pills" id="plantFilterPills">
+        <button class="pill active" data-type="all">All Plants</button>
+        <button class="pill" data-type="Flowering">Flowering</button>
+        <button class="pill" data-type="Medicinal">Medicinal</button>
+        <button class="pill" data-type="Fruit">Fruit</button>
+        <button class="pill" data-type="Indoor">Indoor</button>
+        <button class="pill" data-type="Ornamental">Ornamental</button>
+      </div>
+
+      <div id="plantGrid" class="plant-grid">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Potting Mix & Care Calculator -->
+  <section id="care-calculator" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nursery Potting Mix & Care Planner</h2>
+        <p>Calculate recommended soil, compost, and sand ratios based on plant category and pot count.</p>
+      </div>
+
+      <div class="calculator-card">
+        <div class="calc-inputs">
+          <div class="form-group">
+            <label for="calcPlantType">Select Plant Group</label>
+            <select id="calcPlantType">
+              <option value="general">General Flowering / Outdoor Plants</option>
+              <option value="indoor">Indoor & Foliage Plants</option>
+              <option value="medicinal">Medicinal & Herbs (Well-Drained)</option>
+              <option value="fruit">Fruit Saplings (Heavy Nutrient)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="potCount">Number of Pots / Grow Bags</label>
+            <input type="number" id="potCount" min="1" max="500" value="10" />
+          </div>
+          <button id="calculateMixBtn" class="btn btn-primary">Calculate Mix & Care</button>
+        </div>
+
+        <div id="calcResult" class="calc-result">
+          <!-- Output populated via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nursery Management & Inquiry Form -->
+  <section id="inquiry-section" class="section bg-light">
+    <div class="container inquiry-grid">
+      <div>
+        <h2>Nursery Order & Plantation Inquiry</h2>
+        <p>
+          Need healthy seedlings, grafted fruit saplings, or bulk plants for home gardens,
+          farms, or plantation drives? Submit an inquiry below.
+        </p>
+        <ul class="benefits-list">
+          <li>✔ Disease-free, true-to-type labelled planting material</li>
+          <li>✔ Guidance on soil media, spacing, and after-care</li>
+          <li>✔ Retail & wholesale support for schools, farms, and homes</li>
+        </ul>
+      </div>
+
+      <form id="inquiryForm" class="inquiry-form">
+        <div class="form-group">
+          <label for="custName">Full Name</label>
+          <input type="text" id="custName" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label for="purpose">Purpose</label>
+          <select id="purpose">
+            <option value="Home Gardening">Home Gardening (Retail)</option>
+            <option value="Farm / Orchard">Farm / Orchard Saplings</option>
+            <option value="Tree Plantation Drive">Tree Plantation Drive (Bulk)</option>
+            <option value="Educational / Herbal Garden">Educational / Medicinal Garden</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="plantInterest">Plants Required</label>
+          <textarea
+            id="plantInterest"
+            rows="3"
+            required
+            placeholder="e.g., 5 Mango grafts, 10 Tulsi, 15 Marigold..."
+          ></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Submit Nursery Request</button>
+        <p id="formFeedback" class="form-feedback"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <h4>Plant Nursery Project</h4>
+        <p>Submitted by: Gitanjali Jadhav, Shubhangi Gore & Saniya Attar</p>
+        <p>Department of Computer Science • BCS Third Year (2026–27) • Shri Shivaji College, Parbhani</p>
+      </div>
+      <div class="footer-right">
+        <p>All 22 Project Topics Covered</p>
+        <small>Built with HTML5, CSS3 & Vanilla JavaScript</small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
